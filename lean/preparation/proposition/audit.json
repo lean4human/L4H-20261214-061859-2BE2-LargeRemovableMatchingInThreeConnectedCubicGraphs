@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order ten the floor equals four. The Hamiltonian case admits five matching edges at that order.",
+      "clause": "source-claim",
+      "conclusion": "The required integer size is the floor of seven sixteenths of the order plus one half.",
+      "definitions": "The matching is one-removable and there is no protected edge in this question.",
+      "dependencies": "Natural arithmetic expresses the floor exactly by adding eight to seven times the order before dividing by sixteen.",
+      "hypotheses": "The finite simple graph is cubic and three-vertex-connected with at least ten vertices.",
+      "nonvacuity": "The Petersen graph is a three-vertex-connected cubic example at the threshold, so the question includes non-Hamiltonian cases.",
+      "quantifiers": "The order and the graph are universally quantified and the matching can depend on the graph.",
+      "scope_and_credit": "Problem 5.1 is open in the assigned edition and is equivalent there to the leaf conjecture of Goedgebeur and coauthors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76ed065a64a51113f97770c390385d5d152c0af767efe1deb1796451b59e573e",
+  "repository": "lean4human/L4H-20261214-061859-2BE2-LargeRemovableMatchingInThreeConnectedCubicGraphs",
+  "reviewer_operation": "site-review-C6L3_vP5yWXwanVr_EZogGCkqsHo7pRY6U2avCdFK-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The order and the graph are universally quantified and the matching can depend on the graph. The matching is one-removable and there is no protected edge in this question. The finite simple graph is cubic and three-vertex-connected with at least ten vertices. The required integer size is the floor of seven sixteenths of the order plus one half. At order ten the floor equals four. The Hamiltonian case admits five matching edges at that order. The Petersen graph is a three-vertex-connected cubic example at the threshold, so the question includes non-Hamiltonian cases.",
+  "source_digest": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea",
+  "target_id": "proposition"
+}

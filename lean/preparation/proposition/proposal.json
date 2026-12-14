@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "have a removable matching",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 10 ≤ n → graphCubic G → graphKConnected G 3 →\n    ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 1 M ∧ (7 * n + 8) / 16 ≤ M.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57aa25e932ae0a9d69fb99be43d75240576b537c",
+  "reading": {
+    "en": {
+      "contribution": "The specified linear bound is the matching form of the cubic leaf conjecture.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "The specified linear bound is the matching form of the cubic leaf conjecture.",
+      "statement": "Does every three-vertex-connected cubic graph of order $n\\ge 10$ have a removable matching of size at least $\\lfloor7n/16+1/2\\rfloor$?",
+      "title": "Large removable matchings in three-vertex-connected cubic graphs"
+    },
+    "zh": {
+      "contribution": "这条线性界是三正则图叶数猜想的匹配表述。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "这条线性界是三正则图叶数猜想的匹配表述。",
+      "statement": "每个阶为 $n\\ge 10$ 的三点连通三正则图，是否都存在大小至少为 $\\lfloor7n/16+1/2\\rfloor$ 的可移除匹配？",
+      "title": "三点连通三正则图中的大可移除匹配"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BE2-LargeRemovableMatchingInThreeConnectedCubicGraphs",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "Does every three-vertex-connected cubic graph of order $n\\ge 10$ have a removable matching of size at least $\\lfloor7n/16+1/2\\rfloor$?",
+      "correspondence": "The specified linear bound is the matching form of the cubic leaf conjecture.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-C6L3_vP5yWXwanVr_EZogGCkqsHo7pRY6U2avCdFK-Y",
+      "scope": "Page 13, Problem 5.1",
+      "source_statement": "have a removable matching"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-57aa25e932ae0a9d69fb99be43d75240576b537c",
+    "reviewer": "site-review-C6L3_vP5yWXwanVr_EZogGCkqsHo7pRY6U2avCdFK-Y",
+    "source_sha256": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea",
+    "target_digest": "58c7bed39863f85a914a2a3b332eeab6434f8aa054e3d8ce17698f77ea278cc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 13, Problem 5.1",
+    "path": "README.md",
+    "prior_credit": "Goedgebeur, Ozeki, Van Cleemput and Wiener posed the leaf conjecture. Chu and Fujita wrote the matching form.",
+    "revision": "57aa25e932ae0a9d69fb99be43d75240576b537c",
+    "sha256": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea"
+  },
+  "source_digest": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea",
+  "sources": {
+    "README.md": {
+      "sha256": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphCubic {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v : Fin n, (G.neighborSet v).ncard = 3\n\ndef graphKConnected {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  k < n ∧ ∀ S : Finset (Fin n), S.card < k →\n    (G.induce ((S : Set (Fin n))ᶜ)).Connected\n\ndef graphMatching {n : ℕ} (G : SimpleGraph (Fin n))\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  (M : Set (Sym2 (Fin n))) ⊆ G.edgeSet ∧\n    ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ e → v ∈ f → e = f\n\ndef graphRemovable {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ)\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  graphMatching G M ∧ graphKConnected (G.deleteEdges (M : Set (Sym2 (Fin n)))) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 10 ≤ n → graphCubic G → graphKConnected G 3 →\n    ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 1 M ∧ (7 * n + 8) / 16 ≤ M.card\n",
+    "state": "preparing",
+    "target_digest": "58c7bed39863f85a914a2a3b332eeab6434f8aa054e3d8ce17698f77ea278cc1"
+  },
+  "target_id": "proposition"
+}
