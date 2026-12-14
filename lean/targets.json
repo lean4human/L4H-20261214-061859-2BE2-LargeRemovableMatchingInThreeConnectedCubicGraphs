@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-061859-2BE2-LargeRemovableMatchingInThreeConnectedCubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "58c7bed39863f85a914a2a3b332eeab6434f8aa054e3d8ce17698f77ea278cc1",
+      "source": {
+        "revision": "57aa25e932ae0a9d69fb99be43d75240576b537c",
+        "path": "README.md",
+        "sha256": "00bfdea00e56c1e1969c23685866b0f9b3c5491445b098f64a959945ba0212ea",
+        "authors": [
+          "Hojin Chu",
+          "Shinya Fujita"
+        ],
+        "locator": "Page 13, Problem 5.1",
+        "prior_credit": "Goedgebeur, Ozeki, Van Cleemput and Wiener posed the leaf conjecture. Chu and Fujita wrote the matching form."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every three-vertex-connected cubic graph of order $n\\ge 10$ have a removable matching of size at least $\\lfloor7n/16+1/2\\rfloor$?",
+          "title": "Large removable matchings in three-vertex-connected cubic graphs",
+          "value": "The specified linear bound is the matching form of the cubic leaf conjecture."
+        },
+        "zh": {
+          "statement": "每个阶为 $n\\ge 10$ 的三点连通三正则图，是否都存在大小至少为 $\\lfloor7n/16+1/2\\rfloor$ 的可移除匹配？",
+          "title": "三点连通三正则图中的大可移除匹配",
+          "value": "这条线性界是三正则图叶数猜想的匹配表述。"
+        }
+      }
+    }
+  }
 }
